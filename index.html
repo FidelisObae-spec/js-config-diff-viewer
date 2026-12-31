@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Config Diff Viewer — offline</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Config Diff Viewer</h1>
+    <p class="note">Runs fully offline in your browser. Paste an old and a new device config — added lines turn green, removed lines red, unchanged lines stay plain. Nothing is uploaded anywhere.</p>
+
+    <div class="toolbar" role="toolbar" aria-label="Diff actions">
+      <button id="sampleBtn" type="button">Load sample configs</button>
+      <button id="swapBtn" type="button">Swap old / new</button>
+      <button id="clearBtn" type="button">Clear both</button>
+      <button id="diffBtn" type="button" class="primary">Diff now</button>
+    </div>
+
+    <div class="panes">
+      <label>Old config
+        <textarea id="oldText" rows="12" spellcheck="false" placeholder="Paste the old (intended) config here…"></textarea>
+      </label>
+      <label>New config
+        <textarea id="newText" rows="12" spellcheck="false" placeholder="Paste the new (observed) config here…"></textarea>
+      </label>
+    </div>
+
+    <p id="summary" class="summary" aria-live="polite">Paste two configs to see the diff.</p>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <div class="tablewrap">
+      <table id="diffTable" hidden>
+        <thead>
+          <tr><th>Old #</th><th>New #</th><th>Line</th></tr>
+        </thead>
+        <tbody id="diffBody"></tbody>
+      </table>
+    </div>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

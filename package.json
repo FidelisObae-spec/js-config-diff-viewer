@@ -1,0 +1,11 @@
+{
+  "name": "js-config-diff-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline browser-based diff viewer for network device configs, with testable line-diff logic in src/diff.js.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
